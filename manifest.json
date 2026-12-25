@@ -1,0 +1,88 @@
+{
+  "manifest_version": 3,
+  "name": "Brief Candle",
+  "short_name": "Brief Candle",
+  "version": "1.0.0",
+  "description": "Your time is burning. Spend it well. A candle that melts as you scroll, and asks before you sink in. Nothing leaves your browser.",
+  "minimum_chrome_version": "114",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    },
+    "default_title": "Brief Candle"
+  },
+  "options_ui": {
+    "page": "dashboard.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "alarms"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://*.instagram.com/*",
+    "*://*.tiktok.com/*",
+    "*://*.x.com/*",
+    "*://*.twitter.com/*",
+    "*://*.facebook.com/*",
+    "*://*.reddit.com/*",
+    "*://*.threads.com/*",
+    "*://*.threads.net/*",
+    "*://*.bsky.app/*",
+    "*://*.pinterest.com/*",
+    "*://*.twitch.tv/*",
+    "*://*.linkedin.com/*"
+  ],
+  "optional_host_permissions": [
+    "*://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.instagram.com/*",
+        "*://*.tiktok.com/*",
+        "*://*.x.com/*",
+        "*://*.twitter.com/*",
+        "*://*.facebook.com/*",
+        "*://*.reddit.com/*",
+        "*://*.threads.com/*",
+        "*://*.threads.net/*",
+        "*://*.bsky.app/*",
+        "*://*.pinterest.com/*",
+        "*://*.twitch.tv/*",
+        "*://*.linkedin.com/*"
+      ],
+      "exclude_matches": [
+        "*://music.youtube.com/*",
+        "*://studio.youtube.com/*",
+        "*://business.facebook.com/*",
+        "*://developers.facebook.com/*",
+        "*://ads.tiktok.com/*",
+        "*://ads.x.com/*",
+        "*://dashboard.twitch.tv/*"
+      ],
+      "js": [
+        "lib.js",
+        "font-data.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

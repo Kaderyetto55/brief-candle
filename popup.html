@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Brief Candle</title><link rel="stylesheet" href="ui.css">
+<style>
+body{width:330px}
+.top{display:grid;grid-template-columns:70px 1fr;gap:18px;padding:26px 24px 0;align-items:end}
+.top div:last-child{padding-bottom:18px}
+.num{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+
+.life{padding:14px 24px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.body{padding:24px;display:grid;gap:24px}
+.acts{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+</style>
+<div class="dark"><div class="top"><div id="candle"></div><div><p class="num" id="used"></p><p id="of"></p></div></div><div class="life" id="life" hidden></div></div>
+<div class="body"><ul class="sites" id="sites"></ul><p id="empty" hidden>Nothing burned yet today.</p>
+<div class="acts"><button class="btn" id="week">Open my week</button><button class="link" id="snooze"></button></div></div>
+<script src="lib.js"></script><script src="popup.js"></script></html>

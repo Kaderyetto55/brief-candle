@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brief Candle: your week</title>
+<link rel="icon" href="icons/32.png"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="dashboard.css">
+<header>
+  <div class="wide"><h1 id="head"></h1><p id="sub"></p></div>
+  <ol id="shelf" aria-label="Last seven days"></ol>
+</header>
+<main>
+  <section id="setup" class="wide" hidden>
+    <div id="firstCandle"></div><div>
+    <p>One candle a day. It burns only while you’re on a feed, and grooves mark each quarter.</p>
+    <form id="setupForm">
+      <label>Minutes of feeds a day <input name="limitMin" type="number" min="5" max="600" required></label>
+      <label>Your birth date <input name="birth" type="date" min="1900-01-01"></label>
+      <label>Age you expect to reach <input name="expectedAge" type="number" min="1" max="120" required></label>
+      <p class="hint">Birth date is optional. It powers the life countdown and stays in this browser.</p>
+      <button class="btn">Light it</button>
+    </form></div>
+  </section>
+  <section id="today" class="wide later" hidden>
+    <h2>Where today’s candle went</h2>
+    <div><ul class="burn" id="sites"></ul><p id="none">Nothing yet. Open a feed and its minutes will appear here.</p>
+    <dl id="facts"></dl></div>
+  </section>
+  <section id="lifeBox" class="wide" hidden>
+    <h2 id="lifeHead"></h2><p id="lifeSub"></p>
+    <canvas id="weeks" role="img"></canvas>
+    <ul class="key"><li><i class="k1"></i>Weeks lived</li><li><i class="k2"></i>Weeks ahead</li><li><i class="k3"></i>Weeks ahead that go to feeds at this pace</li></ul>
+    <p class="hint">Each square is one week, each row one year. An estimate from the age you chose, not a prediction. Feed time is counted against 16 waking hours a day.</p>
+  </section>
+  <section id="settings" class="wide later" hidden><details>
+    <summary><h2>Settings</h2></summary>
+    <form id="prefs">
+      <fieldset><legend>Candle</legend>
+        <label>Minutes a day <input name="limitMin" type="number" min="5" max="600" required></label>
+        <label>Position on the page <select name="corner"><option value="bottom-left">Bottom left</option><option value="bottom-right">Bottom right</option><option value="top-left">Top left</option><option value="top-right">Top right</option></select></label>
+      </fieldset>
+      <fieldset><legend>Pause</legend>
+        <label class="check"><input name="askOnOpen" type="checkbox"> Ask how long I’m staying when I open a feed</label>
+        <label>Seconds before I can choose to stay <input name="waitSec" type="number" min="0" max="30" required></label>
+        <label class="check"><input name="skipMessages" type="checkbox"> Don’t count direct messages</label>
+        <label class="tall">Things I’d rather do, one per line <textarea name="instead" rows="4" placeholder="Call a friend&#10;Walk around the block"></textarea></label>
+      </fieldset>
+      <fieldset><legend>Life</legend>
+        <label class="check"><input name="showLife" type="checkbox"> Show how much life is left</label>
+        <label>Birth date <input name="birth" type="date" min="1900-01-01"></label>
+        <label>Age I expect to reach <input name="expectedAge" type="number" min="1" max="120" required></label>
+      </fieldset>
+      <fieldset><legend>Sites</legend><div id="siteChecks"></div></fieldset>
+    </form>
+    <form id="addSite"><label>Add another site <input name="domain" placeholder="example.com" autocomplete="off" required></label><button class="btn">Add site</button><p id="addMsg" role="status"></p></form>
+    <div class="data"><h3>Your data</h3><p>Everything is stored in this browser. Brief Candle makes no network requests.</p>
+      <p><button class="link" id="export">Download my history</button> <button class="link" id="erase">Erase my history</button></p></div>
+  </details></section>
+</main>
+<script src="lib.js"></script><script src="dashboard.js"></script></html>
