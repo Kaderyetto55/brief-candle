@@ -48,7 +48,7 @@ After you edit the code, click the reload arrow on the extension's card, then re
 
 ## Privacy
 
-There is no server, account, analytics or network request. History sits in `chrome.storage.local`, and you can download or erase it from Settings. Brief Candle can only run on the listed sites. Any other site needs your permission in Chrome first.
+There is no server, account, analytics or network request. History sits in `chrome.storage.local`, and you can download or erase it from Settings. Brief Candle can only run on the listed sites. Any other site needs your permission in Chrome first. Read the full [privacy policy](PRIVACY.md).
 
 ## Easy things to change
 
