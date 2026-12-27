@@ -4,6 +4,8 @@
 
 A Chrome extension that turns your daily social media allowance into a candle. It melts only while you are really scrolling, it asks how long you're staying before a feed opens, and it shows what the habit costs in years of waking life.
 
+[![Add Brief Candle to Chrome](docs/install-button.svg)](https://chromewebstore.google.com/detail/brief-candle/feciilimojmlojfgabejikohpgfilggc)
+
 ![Brief Candle's pause screens and dashboard, with sample data](docs/preview.png)
 
 ## The name
@@ -15,6 +17,12 @@ A Chrome extension that turns your daily social media allowance into a candle. I
 People once told time by marks on a burning candle. This one burns only while you scroll.
 
 ## Install
+
+**[Install Brief Candle from the Chrome Web Store](https://chromewebstore.google.com/detail/brief-candle/feciilimojmlojfgabejikohpgfilggc)**, then set your minutes on the page that opens. It's free and needs no account.
+
+### Run it from the code
+
+For making your own changes. Remove the store version first, or you'll get two pause screens.
 
 1. Download this repository (Code, then Download ZIP) and unzip it, or clone it. Keep the folder somewhere permanent, because Chrome runs it from there.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
@@ -33,7 +41,7 @@ After you edit the code, click the reload arrow on the extension's card, then re
 | `background.js` | Saves time, closes tabs, updates the toolbar badge |
 | `popup.*` | Toolbar popup |
 | `dashboard.*`, `ui.css` | Your week, the life grid and settings |
-| `docs/` | Preview image for this page |
+| `docs/` | Images for this page |
 | `test/` | Logic tests: `node --test` |
 
 ## How it counts
@@ -57,9 +65,9 @@ There is no server, account, analytics or network request. History sits in `chro
 - Colours: `:root` in `ui.css` (dashboard, popup), `CANDLE_CSS` in `lib.js` (the candle), `CSS_TEXT` in `content.js` (small candle, pause screen), and the life grid in `dashboard.js`
 - A new built-in site: add it to `SITES` in `lib.js` and to `host_permissions` and `content_scripts` in `manifest.json`
 
-## Publishing
+## Publishing an update
 
-Zip the *contents* of the folder (leave out `docs`, `test` and `.git`), so `manifest.json` is at the top level, and upload that to the Chrome Web Store developer dashboard. You will need a developer account, screenshots and a privacy statement.
+Raise `version` in `manifest.json`, zip the *contents* of the folder (leave out `docs`, `test` and `.git`) so that `manifest.json` is at the top level, and upload it in the Chrome Web Store developer dashboard.
 
 ## License
 
